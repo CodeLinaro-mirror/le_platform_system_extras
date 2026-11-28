@@ -260,6 +260,9 @@ void reduce_allocation(struct block_allocation *alloc, u32 len)
 	while (len) {
 		struct region *last_reg = alloc->list.last;
 
+		if (last_reg == NULL) {
+			break;
+		}
 		if (last_reg->len > len) {
 			free_blocks(&aux_info.bgs[last_reg->bg], len);
 			last_reg->len -= len;
@@ -270,6 +273,7 @@ void reduce_allocation(struct block_allocation *alloc, u32 len)
 			len -= last_reg->len;
 			if (reg) {
 				reg->next = NULL;
+				alloc->list.last = reg;
 			} else {
 				alloc->list.first = NULL;
 				alloc->list.last = NULL;
