@@ -75,7 +75,7 @@ static void sha1_hash(const char *namespace, const char *name,
 
 static void generate_sha1_uuid(const char *namespace, const char *name, u8 result[16])
 {
-    unsigned char sha1[SHA1_DIGEST_LENGTH];
+    unsigned char sha1[SHA1_DIGEST_LENGTH] = {0};
     struct uuid *uuid = (struct uuid *)result;
 
     sha1_hash(namespace, name, (unsigned char*)sha1);
