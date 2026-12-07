@@ -237,6 +237,9 @@ u32 make_link(const char *link)
 		memcpy((char*)inode->i_block, link, len);
 	} else {
 		u8 *data = inode_allocate_data_indirect(inode, info.block_size, info.block_size);
+		if (!data) {
+			return EXT4_ALLOCATE_FAILED;
+		}
 		memcpy(data, link, len);
 		inode->i_blocks_lo = info.block_size / 512;
 	}
